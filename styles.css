@@ -1,3 +1,4 @@
+
 /* Global Styles */
 :root {
     --primary-color: #2c3e50;
@@ -93,14 +94,19 @@ h2 {
 /* Skills Grid */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 300px), 1fr)
+    );
     gap: 20px;
+    align-items: stretch;
 }
 
 .skill-category {
     background: var(--light-gray);
     padding: 20px;
     border-radius: 6px;
+    min-width: 0;
 }
 
 .skill-category h3 {
@@ -144,14 +150,19 @@ h2 {
 
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 300px), 1fr)
+    );
     gap: 20px;
+    align-items: stretch;
 }
 
 .cert-item {
     background: var(--light-gray);
     padding: 20px;
     border-radius: 6px;
+    min-width: 0;
 }
 
 .cert-item h3 {
@@ -199,13 +210,15 @@ footer {
         align-items: center;
     }
 
+    section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
     .skills-grid,
     .cert-grid {
         grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 20px;
     }
 }
 
@@ -234,4 +247,4 @@ footer {
         background: white;
         color: var(--secondary-color);
     }
-} 
+}
